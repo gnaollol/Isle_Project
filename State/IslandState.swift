@@ -37,6 +37,11 @@ final class IslandState {
 
     var showsActivity: Bool {
         music.isPlaying && music.title != nil
+        
+    }
+    
+    var showsStickers: Bool{
+        !showsActivity
     }
 
     var compactSize: CGSize {
@@ -54,7 +59,7 @@ final class IslandState {
     
     var currentSize: CGSize {
         if isExpanded { return expandedSize }
-        if showsActivity { return compactSize }
+        if showsActivity || showsStickers { return compactSize }
         return closedSize
     }
 }

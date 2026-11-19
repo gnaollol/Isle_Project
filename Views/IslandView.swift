@@ -11,14 +11,24 @@ struct IslandView: View {
     let music: MusicController
     let calendar: CalendarService
     let notepad: NotesStore
-    
+
     private var showsCompact: Bool {
         state.showsActivity && !state.isExpanded
     }
-    
+
+    private var showStickerWings: Bool {
+        state.showsStickers && !state.isExpanded
+    }
+
     var body: some View {
         VStack {
             ZStack(alignment: .top) {
+                StickerWingsView(notchWidth: state.closedSize.width, height: state.closedSize.height)
+                    .frame(width: state.compactSize.width, height: state.closedSize.height)
+                    .opacity(showStickerWings ? 1 : 0)
+                    .animation(.easeOut(duration: 0.2), value: showStickerWings)
+                    .allowsHitTesting(false)
+
                 CompactActivityView(
                     music: music,
                     notchWidth: state.closedSize.width,
@@ -29,7 +39,7 @@ struct IslandView: View {
                 .blur(radius: showsCompact ? 0 : 4)
                 .animation(.easeOut(duration: 0.2), value: showsCompact)
                 .allowsHitTesting(false)
-                
+
                 ExpandedIslandView(state: state, music: music, calendar: calendar, notepad: notepad)
                     .frame(
                         width: state.expandedSize.width,
@@ -52,12 +62,13 @@ struct IslandView: View {
             .background(Color.black)
             .clipShape(NotchShape(bottomRadius: state.bottomRadius, topRadius: state.topRadius))
             .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.showsActivity)
+            .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.showsStickers)
             .onChange(of: state.isExpanded) { _, isExpanded in
                 guard isExpanded else { return }
                 if state.page == .calendar {
                     Task { await calendar.load() }
                 } else {
-                    calendar.reload()   
+                    calendar.reload()
                 }
                 if music.title == nil {
                     music.refresh()
