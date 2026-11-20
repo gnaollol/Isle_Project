@@ -5,6 +5,7 @@ struct IslandApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self)
     var appDelegate
     
+    
     var body: some Scene {
         MenuBarExtra(
             "Cozy", systemImage: "star"){
@@ -12,7 +13,7 @@ struct IslandApp: App {
         }
         
         Settings {
-            SettingsView()
+            SettingsView(stickers: appDelegate.stickers)
         }
     
     }

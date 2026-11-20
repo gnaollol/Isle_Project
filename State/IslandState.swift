@@ -29,10 +29,12 @@ final class IslandState {
     let closedSize: CGSize
     let expandedSize = CGSize(width: 420, height: 230)
     let music: MusicController
+    let stickers: StickerStore
 
-    init(notchSize: CGSize, music: MusicController) {
+    init(notchSize: CGSize, music: MusicController, stickers: StickerStore) {
         closedSize = notchSize
         self.music = music
+        self.stickers = stickers
     }
 
     var showsActivity: Bool {
@@ -41,7 +43,7 @@ final class IslandState {
     }
     
     var showsStickers: Bool{
-        !showsActivity
+        stickers.isEnabled && !showsActivity
     }
 
     var compactSize: CGSize {
@@ -62,4 +64,5 @@ final class IslandState {
         if showsActivity || showsStickers { return compactSize }
         return closedSize
     }
+    
 }

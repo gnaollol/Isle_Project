@@ -11,6 +11,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let music = MusicController()
     private let calendar = CalendarService()
     private let notepad = NotesStore()
+    let stickers = StickerStore()
     
     func applicationDidFinishLaunching(_ notification: Notification) {
         music.refresh()
@@ -36,7 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 
                 ?? NSScreen.main else { return }
         
-        panel = NotchPanel(screen: screen, music: music, calendar: calendar, notepad: notepad)
+        panel = NotchPanel(screen: screen, music: music, calendar: calendar, notepad: notepad, stickers: stickers)
         panel?.orderFrontRegardless()
     }
 }

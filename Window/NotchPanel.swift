@@ -31,8 +31,8 @@ final class NotchPanel: NSPanel {
 
     private let hoverPadding: CGFloat = 8
 
-    init(screen: NSScreen, music: MusicController, calendar: CalendarService, notepad: NotesStore) {
-        state = IslandState(notchSize: screen.notchSize, music: music)
+    init(screen: NSScreen, music: MusicController, calendar: CalendarService, notepad: NotesStore, stickers: StickerStore) {
+        state = IslandState(notchSize: screen.notchSize, music: music, stickers: stickers)
         screenFrame = screen.frame
 
         let canvas = NSSize(width: 640, height: 280)
