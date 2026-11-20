@@ -11,29 +11,18 @@ struct StickerWingsView: View {
     let notchWidth: CGFloat
     let height: CGFloat
     let stickers: StickerStore
-    
-    
-    @ViewBuilder
-    private func sticker(_ image: NSImage?, side: CGFloat) -> some View {
-        if let image {
-            Image(nsImage: image)
-                .resizable()
-                .scaledToFit()
-                .frame(width: side, height: side)
-        } else {
-            Color.clear.frame(width: side, height: side)
-        }
-    }
 
     var body: some View {
         let side = height - 6
 
         HStack(spacing: 0) {
-            sticker(stickers.left, side: side)
+            AnimatedImage(image: stickers.left)
+                .frame(width: side, height: side)
 
             Spacer(minLength: notchWidth)
 
-            sticker(stickers.right, side: side)
+            AnimatedImage(image: stickers.right)
+                .frame(width: side, height: side)
         }
         .padding(.horizontal, 8)
     }
