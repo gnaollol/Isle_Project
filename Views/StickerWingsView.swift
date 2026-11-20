@@ -10,24 +10,30 @@ import SwiftUI
 struct StickerWingsView: View {
     let notchWidth: CGFloat
     let height: CGFloat
+    let stickers: StickerStore
+    
+    
+    @ViewBuilder
+    private func sticker(_ image: NSImage?, side: CGFloat) -> some View {
+        if let image {
+            Image(nsImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(width: side, height: side)
+        } else {
+            Color.clear.frame(width: side, height: side)
+        }
+    }
 
     var body: some View {
         let side = height - 6
 
         HStack(spacing: 0) {
-            Image(systemName: "star.fill")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.yellow)
-                .frame(width: side, height: side)
+            sticker(stickers.left, side: side)
 
             Spacer(minLength: notchWidth)
 
-            Image(systemName: "star.fill")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.yellow)
-                .frame(width: side, height: side)
+            sticker(stickers.right, side: side)
         }
         .padding(.horizontal, 8)
     }

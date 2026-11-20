@@ -43,7 +43,7 @@ final class IslandState {
     }
     
     var showsStickers: Bool{
-        stickers.isEnabled && !showsActivity
+        stickers.hasStickers && stickers.isEnabled && !showsActivity
     }
 
     var compactSize: CGSize {

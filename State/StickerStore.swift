@@ -8,14 +8,63 @@
 import AppKit
 import Observation
 
-@Observable
-final class StickerStore {
-    var isEnabled = UserDefaults.standard.bool(forKey: SettingsKeys.stickersEnabled){
-        didSet{UserDefaults.standard.set(isEnabled, forKey: SettingsKeys.stickersEnabled)}
-    }
-    var scale = UserDefaults.standard.object(forKey: SettingsKeys.stickerScale) as? Double ?? 0.5 {
-        didSet{UserDefaults.standard.set(scale, forKey: SettingsKeys.stickerScale)}
+enum StickerSide {
+    case left, right
+
+    var fileName: String {
+        switch self {
+        case .left: "left"
+        case .right: "right"
+        }
     }
 }
-    
 
+@Observable
+final class StickerStore {
+    var isEnabled = UserDefaults.standard.bool(forKey: SettingsKeys.stickersEnabled) {
+        didSet { UserDefaults.standard.set(isEnabled, forKey: SettingsKeys.stickersEnabled) }
+    }
+    var scale = UserDefaults.standard.object(forKey: SettingsKeys.stickerScale) as? Double ?? 0.5 {
+        didSet { UserDefaults.standard.set(scale, forKey: SettingsKeys.stickerScale) }
+    }
+
+    private(set) var left: NSImage?
+    private(set) var right: NSImage?
+
+    private let folder: URL = {
+        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("isle/stickers", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }()
+
+    init() {
+        left = NSImage(contentsOf: url(for: .left))
+        right = NSImage(contentsOf: url(for: .right))
+    }
+
+    var hasStickers: Bool {
+        left != nil || right != nil
+    }
+
+    func image(for side: StickerSide) -> NSImage? {
+        side == .left ? left : right
+    }
+
+    func setSticker(from source: URL, for side: StickerSide) {
+        guard let data = try? Data(contentsOf: source),
+              let image = NSImage(data: data)
+        else { return }
+        try? data.write(to: url(for: side), options: .atomic)
+        if side == .left { left = image } else { right = image }
+    }
+
+    func remove(_ side: StickerSide) {
+        try? FileManager.default.removeItem(at: url(for: side))
+        if side == .left { left = nil } else { right = nil }
+    }
+
+    private func url(for side: StickerSide) -> URL {
+        folder.appendingPathComponent(side.fileName)
+    }
+}
