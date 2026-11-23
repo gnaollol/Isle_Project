@@ -19,8 +19,15 @@ enum StickerSide {
     }
 }
 
+enum StickerError: Error {
+    case notAnImage, fileTooLarge, tooManyPixels
+}
+
 @Observable
 final class StickerStore {
+    static let maxFileBytes = 5_000_000
+    static let maxPixels = 1024
+
     var isEnabled = UserDefaults.standard.bool(forKey: SettingsKeys.stickersEnabled) {
         didSet { UserDefaults.standard.set(isEnabled, forKey: SettingsKeys.stickersEnabled) }
     }
@@ -51,11 +58,15 @@ final class StickerStore {
         side == .left ? left : right
     }
 
-    func setSticker(from source: URL, for side: StickerSide) {
-        guard let data = try? Data(contentsOf: source),
-              let image = NSImage(data: data)
-        else { return }
-        try? data.write(to: url(for: side), options: .atomic)
+    func setSticker(from source: URL, for side: StickerSide) throws {
+        let data = try Data(contentsOf: source)
+        guard data.count <= Self.maxFileBytes else { throw StickerError.fileTooLarge }
+        guard let image = NSImage(data: data), let rep = image.representations.first
+        else { throw StickerError.notAnImage }
+        guard rep.pixelsWide <= Self.maxPixels, rep.pixelsHigh <= Self.maxPixels
+        else { throw StickerError.tooManyPixels }
+
+        try data.write(to: url(for: side), options: .atomic)
         if side == .left { left = image } else { right = image }
     }
 

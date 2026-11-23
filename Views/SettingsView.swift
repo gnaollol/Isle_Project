@@ -14,7 +14,8 @@ struct SettingsView: View {
     
     @State private var pickingSide: StickerSide?
     @State private var isPicking = false
-    
+    @State private var errorMessage: String?
+
     private func stickerRow(_ title: String, side: StickerSide) -> some View{
         HStack{
             Text(title)
@@ -50,6 +51,11 @@ struct SettingsView: View {
                 Slider(value: $stickers.scale, in: 0.3...1.0) {
                     Text("Size")
                 }
+                if let errorMessage {
+                    Text(errorMessage)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
             }
         }
         .formStyle(.grouped)
@@ -60,7 +66,16 @@ struct SettingsView: View {
         ) { result in
             guard case .success(let url) = result,
                   let pickingSide else { return }
-            stickers.setSticker(from: url, for: pickingSide)
+            do {
+                try stickers.setSticker(from: url, for: pickingSide)
+                errorMessage = nil
+            } catch StickerError.fileTooLarge {
+                errorMessage = "That file is over 5 MB."
+            } catch StickerError.tooManyPixels {
+                errorMessage = "That image is bigger than 1024 × 1024 pixels."
+            } catch {
+                errorMessage = "That file isn't an image Isle can read."
+            }
         }
     }
     

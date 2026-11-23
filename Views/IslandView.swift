@@ -23,7 +23,7 @@ struct IslandView: View {
     var body: some View {
         VStack {
             ZStack(alignment: .top) {
-                StickerWingsView(notchWidth: state.closedSize.width, height: state.closedSize.height, stickers: state.stickers)
+                StickerWingsView(notchWidth: state.closedSize.width, height: state.closedSize.height, stickers: state.stickers, isVisible: showStickerWings)
                     .frame(width: state.compactSize.width, height: state.closedSize.height)
                     .opacity(showStickerWings ? 1 : 0)
                     .animation(.easeOut(duration: 0.2), value: showStickerWings)
