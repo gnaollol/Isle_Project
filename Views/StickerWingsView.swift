@@ -12,9 +12,10 @@ struct StickerWingsView: View {
     let height: CGFloat
     let stickers: StickerStore
     let isVisible: Bool
+    
 
     var body: some View {
-        let side = height - 6
+        let side = CGFloat(stickers.scale) * (height - 6)
 
         HStack(spacing: 0) {
             AnimatedImage(image: stickers.left, isAnimating: isVisible)
