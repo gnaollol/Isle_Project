@@ -13,8 +13,7 @@ struct StatusMenu: View {
     
     var body: some View {
         Button("Settings") {
-            NSApplication.shared.activate()
-            openSettings()
+            showSettings()
         }
         .keyboardShortcut(",")
         Divider()
@@ -25,5 +24,20 @@ struct StatusMenu: View {
         .keyboardShortcut("q")
         
     }
-}
 
+    private func showSettings() {
+        DispatchQueue.main.async {
+            NSApp.activate(ignoringOtherApps: true)
+            openSettings()
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                guard let window = NSApp.windows.first(where: {
+                    $0.identifier?.rawValue == "com_apple_SwiftUI_Settings_window"
+                        || $0.title.localizedCaseInsensitiveContains("settings")
+                }) else { return }
+                window.makeKeyAndOrderFront(nil)
+                window.orderFrontRegardless()
+            }
+        }
+    }
+}
