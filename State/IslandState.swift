@@ -28,7 +28,8 @@ final class IslandState {
     var pageDragOffset: CGFloat = 0
 
     let closedSize: CGSize
-    let expandedSize = CGSize(width: 420, height: 230)
+    let expandedSize = CGSize(width: 420, height: 192)
+    let pillGap: CGFloat = 6
     let music: MusicController
     let stickers: StickerStore
 
@@ -36,6 +37,13 @@ final class IslandState {
         closedSize = notchSize
         self.music = music
         self.stickers = stickers
+    }
+    
+    var topOffset: CGFloat {
+        if isExpanded || showsActivity || showsStickers {
+            return closedSize.height + pillGap
+        }
+        return isHovering ? 4 : 0
     }
 
     var showsActivity: Bool {

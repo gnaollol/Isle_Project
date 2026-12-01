@@ -48,9 +48,8 @@ struct IslandView: View {
                 ExpandedIslandView(state: state, music: music, calendar: calendar, notepad: notepad)
                     .frame(
                         width: state.expandedSize.width,
-                        height: state.expandedSize.height - state.closedSize.height
+                        height: state.expandedSize.height
                     )
-                    .padding(.top, state.closedSize.height)
                     .opacity(state.isExpanded ? 1 : 0)
                     .blur(radius: state.isExpanded ? 0 : 6)
                     .scaleEffect(state.isExpanded ? 1 : 0.9, anchor: .top)
@@ -75,6 +74,7 @@ struct IslandView: View {
                 including: state.isExpanded ? .subviews :.all
             )
             .scaleEffect(isPeeking ? 1.06: 1, anchor: .top)
+            .offset(y: state.topOffset)
             .animation(.spring(response: 0.3, dampingFraction: 0.7), value: state.isHovering)
             .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.showsActivity)
             .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.showsStickers)
