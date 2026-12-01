@@ -173,7 +173,7 @@ final class NotchPanel: NSPanel {
 
     private func islandRect() -> NSRect {
         let size = state.currentSize
-        let width = size.width + state.topRadius * 2
+        let width = size.width
         let rect = NSRect(
             x: screenFrame.midX - width / 2,
             y: screenFrame.maxY - size.height,

@@ -63,9 +63,9 @@ struct IslandView: View {
                     .allowsHitTesting(state.isExpanded)
             }
             .frame(width: state.currentSize.width, height: state.currentSize.height, alignment: .top)
-            .padding(.horizontal, state.topRadius) // room for the shoulders
             .background(Color.black)
-            .clipShape(NotchShape(bottomRadius: state.bottomRadius, topRadius: state.topRadius))
+            .clipShape(RoundedRectangle(cornerRadius: state.cornerRadius, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: state.cornerRadius, style: .continuous))
             .gesture(
                 TapGesture().onEnded {
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.75)){

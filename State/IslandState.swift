@@ -52,12 +52,8 @@ final class IslandState {
         return CGSize(width: closedSize.width + wing * 2, height: closedSize.height)
     }
     
-    var bottomRadius: CGFloat{
-        isExpanded ? 28 : 10
-    }
-    
-    var topRadius: CGFloat {
-        isExpanded ? 14 : 6
+    var cornerRadius: CGFloat{
+        isExpanded ? 32 : currentSize.height / 2
     }
     
     var currentSize: CGSize {
