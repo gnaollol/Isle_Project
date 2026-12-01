@@ -23,6 +23,7 @@ enum IslandPage: Int, CaseIterable{
 @Observable
 final class IslandState {
     var isExpanded = false
+    var isHovering = false
     var page: IslandPage = .music
     var pageDragOffset: CGFloat = 0
 

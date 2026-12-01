@@ -95,9 +95,13 @@ final class NotchPanel: NSPanel {
 
         ignoresMouseEvents = !isOverIsland
 
-        if isOverIsland != state.isExpanded {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
-                state.isExpanded = isOverIsland
+        if isOverIsland != state.isHovering{
+            state.isHovering = isOverIsland
+        }
+        
+        if !isOverIsland && state.isExpanded{
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)){
+                state.isExpanded = !state.isExpanded
             }
         }
     }

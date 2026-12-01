@@ -14,6 +14,11 @@ struct IslandView: View {
 
     private var showsCompact: Bool {
         state.showsActivity && !state.isExpanded
+        
+    }
+    
+    private var isPeeking: Bool{
+        state.isHovering && !state.isExpanded
     }
 
     private var showStickerWings: Bool {
@@ -61,6 +66,16 @@ struct IslandView: View {
             .padding(.horizontal, state.topRadius) // room for the shoulders
             .background(Color.black)
             .clipShape(NotchShape(bottomRadius: state.bottomRadius, topRadius: state.topRadius))
+            .gesture(
+                TapGesture().onEnded {
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.75)){
+                    state.isExpanded = true
+                }
+            },
+                including: state.isExpanded ? .subviews :.all
+            )
+            .scaleEffect(isPeeking ? 1.06: 1, anchor: .top)
+            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: state.isHovering)
             .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.showsActivity)
             .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.showsStickers)
             .onChange(of: state.isExpanded) { _, isExpanded in
