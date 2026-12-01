@@ -28,21 +28,33 @@ final class IslandState {
     var pageDragOffset: CGFloat = 0
 
     let closedSize: CGSize
-    let expandedSize = CGSize(width: 420, height: 192)
-    let pillGap: CGFloat = 6
     let music: MusicController
     let stickers: StickerStore
+    let appearance: AppearanceStore
 
-    init(notchSize: CGSize, music: MusicController, stickers: StickerStore) {
+    init(notchSize: CGSize, music: MusicController, stickers: StickerStore, appearance: AppearanceStore) {
         closedSize = notchSize
         self.music = music
         self.stickers = stickers
+        self.appearance = appearance
     }
     
+    var usesPill: Bool {
+        appearance.usesPill
+    }
+
+    let expandedSize = CGSize(width: 420, height: 230)
+
+    var bottomRadius: CGFloat {
+        isExpanded ? 28 : 10
+    }
+
+    var topRadius: CGFloat {
+        isExpanded ? 14 : 6
+    }
+
     var topOffset: CGFloat {
-        if isExpanded || showsActivity || showsStickers {
-            return closedSize.height + pillGap
-        }
+        guard usesPill, !isExpanded, !showsActivity, !showsStickers else { return 0 }
         return isHovering ? 4 : 0
     }
 
@@ -61,7 +73,7 @@ final class IslandState {
     }
     
     var cornerRadius: CGFloat{
-        isExpanded ? 32 : currentSize.height / 2
+        isExpanded ? 40 : currentSize.height / 2
     }
     
     var currentSize: CGSize {

@@ -11,6 +11,7 @@ import UniformTypeIdentifiers
 struct SettingsView: View {
     @AppStorage(SettingsKeys.useExtendedMediaSupport) private var isExtendedMediaEnabled = false
     @Bindable var stickers: StickerStore
+    @Bindable var appearance: AppearanceStore
     
     @State private var pickingSide: StickerSide?
     @State private var isPicking = false
@@ -37,6 +38,13 @@ struct SettingsView: View {
     
     var body: some View {
         Form {
+            Section("Island") {
+                Toggle("Floating Pill", isOn: $appearance.usesPill)
+                Text("Rounded shape, recommended for desktop use. IN PROGRESS! ")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Media") {
                 Toggle("Extended Media Support", isOn: $isExtendedMediaEnabled)
                 Text("Will look for a wider array of multimedia activity like podcasts or videos. (EXPERIMENTAL: May fail when Apple updates)")
@@ -48,6 +56,9 @@ struct SettingsView: View {
                 stickerRow("Left", side: .left)
                 stickerRow("Right", side: .right)
                 Toggle("Show GIFs", isOn: $stickers.isEnabled)
+                Text("GIFS show when there is nothing playing in the background! ")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Slider(value: $stickers.scale, in: 0.3...1.0) {
                     Text("Size")
                 }
@@ -82,5 +93,5 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView(stickers: StickerStore())
+    SettingsView(stickers: StickerStore(), appearance: AppearanceStore())
 }

@@ -48,8 +48,9 @@ struct IslandView: View {
                 ExpandedIslandView(state: state, music: music, calendar: calendar, notepad: notepad)
                     .frame(
                         width: state.expandedSize.width,
-                        height: state.expandedSize.height
+                        height: state.expandedSize.height - state.closedSize.height
                     )
+                    .padding(.top, state.closedSize.height)
                     .opacity(state.isExpanded ? 1 : 0)
                     .blur(radius: state.isExpanded ? 0 : 6)
                     .scaleEffect(state.isExpanded ? 1 : 0.9, anchor: .top)
@@ -62,9 +63,9 @@ struct IslandView: View {
                     .allowsHitTesting(state.isExpanded)
             }
             .frame(width: state.currentSize.width, height: state.currentSize.height, alignment: .top)
+            .padding(.horizontal, state.usesPill ? 0 : state.topRadius) // shoulders, classic only
             .background(Color.black)
-            .clipShape(RoundedRectangle(cornerRadius: state.cornerRadius, style: .continuous))
-            .contentShape(RoundedRectangle(cornerRadius: state.cornerRadius, style: .continuous))
+            .modifier(IslandClip(state: state))
             .gesture(
                 TapGesture().onEnded {
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.75)){

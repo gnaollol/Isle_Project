@@ -31,8 +31,8 @@ final class NotchPanel: NSPanel {
 
     private let hoverPadding: CGFloat = 8
 
-    init(screen: NSScreen, music: MusicController, calendar: CalendarService, notepad: NotesStore, stickers: StickerStore) {
-        state = IslandState(notchSize: screen.notchSize, music: music, stickers: stickers)
+    init(screen: NSScreen, music: MusicController, calendar: CalendarService, notepad: NotesStore, stickers: StickerStore, appearance: AppearanceStore) {
+        state = IslandState(notchSize: screen.notchSize, music: music, stickers: stickers, appearance: appearance)
         screenFrame = screen.frame
 
         let canvas = NSSize(width: 640, height: 280)
@@ -173,14 +173,21 @@ final class NotchPanel: NSPanel {
 
     private func islandRect() -> NSRect {
         let size = state.currentSize
-        let width = size.width
-        let rect = NSRect(
+        let pillTop = screenFrame.maxY - state.topOffset
+        let width = size.width + (state.usesPill ? 0 : state.topRadius * 2)
+        let pill = NSRect(
             x: screenFrame.midX - width / 2,
-            y: screenFrame.maxY - size.height,
+            y: pillTop - size.height,
             width: width,
             height: size.height
         )
-        return rect.insetBy(dx: -hoverPadding, dy: -hoverPadding)
+        let notch = NSRect(
+            x: screenFrame.midX - state.closedSize.width / 2,
+            y: screenFrame.maxY - state.closedSize.height,
+            width: state.closedSize.width,
+            height: state.closedSize.height
+        )
+        return pill.union(notch).insetBy(dx: -hoverPadding, dy: -hoverPadding)
     }
 }
 

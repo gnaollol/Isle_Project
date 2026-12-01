@@ -11,4 +11,5 @@ enum SettingsKeys{
     static let useExtendedMediaSupport = "useExtendedMediaSupport"
     static let stickersEnabled = "stickersEnabled"
     static let stickerScale = "stickerScale"
+    static let usesPill = "usesPill"
 }

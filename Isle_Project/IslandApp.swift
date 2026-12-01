@@ -13,7 +13,7 @@ struct IslandApp: App {
         }
         
         Settings {
-            SettingsView(stickers: appDelegate.stickers)
+            SettingsView(stickers: appDelegate.stickers, appearance: appDelegate.appearance)
         }
     
     }
